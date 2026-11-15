@@ -1,12 +1,21 @@
 
 
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="/static/styles.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Notes on software engineering, side projects, running and kyudo." />
     <title>tonitienda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/static/styles.css" rel="stylesheet" />
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-FC5LG6LC5J"
@@ -21,153 +30,126 @@
     </script>
   </head>
   <body>
-    <main>
-      <header>
-        <nav>
-          
-          <h2 style="width: 12rem; text-align: left">
-            
-            <a color="inherit" href="/blog">tonitienda</a>
-          </h2>
-          <div class="navbar-links">
-            
-            <button
-              tabindex="0"
-              type="button"
-              
-            >
-              <a href="/kyudo" color="inherit">kyudo</a>
-            </button>
-            
-            <button
-              tabindex="0"
-              type="button"
-              
-            >
-              <a href="/blog" color="inherit">blog</a>
-            </button>
-            
-            <button
-              tabindex="0"
-              type="button"
-              
-            >
-              <a href="/projects" color="inherit">projects</a>
-            </button>
-            
-            <button
-              tabindex="0"
-              type="button"
-              class="active"
-              
-            >
-              <a href="/running" color="inherit">running</a>
-            </button>
-            
-          </div>
-        </nav>
-      </header>
+    
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="mato" viewBox="-18 -18 36 36">
+        <circle r="18" class="mato-ink" />
+        <circle r="14.7" class="mato-paper" />
+        <circle r="11.7" class="mato-ink" />
+        <circle r="10.2" class="mato-paper" />
+        <circle r="7.2" class="mato-ink" />
+        <circle r="3.6" class="mato-paper" />
+      </symbol>
+    </svg>
 
-      <div class="container mx-auto px-4 pt-8"><div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-   
-  
-  <div
-    class="md:col-span-2  bg-white rounded-lg shadow overflow-hidden hover:scale-105 transition"
-  >
-    <img
-    src="https://res.cloudinary.com/ddkok43g3/image/upload/w_600,f_auto,q_auto/running-phase-0.jpg" alt="Back to Running - Phase 0" class="w-full
-    h-48 object-cover">
-    
-    <small class="text-gray-500 text-xs pl-2 inline-block">
-      Photo by
-      <a
-        href="https://unsplash.com/@derekowensheart"
-        class="underline hover:text-[rgb(0,119,151)]"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        "Derek Owens"
-      </a>
-    </small>
-    <div class="p-4">
-      <h2 class="text-xl font-semibold mb-2">
-        <a href="/running/phase0.html">Back to Running - Phase 0</a>
-      </h2>
-      <p
-        class="text-gray-600 mb-2 text-base"
-      >
-        A log for my future self—something to reread if I stop running again and need a calm, realistic way back.
-      </p>
-      <div class="text-sm text-gray-400 mb-1">2026-01-29 </div>
-      <div class="flex flex-wrap gap-1">
-        
-        <span class="tag text-xs font-medium px-2 py-1 rounded"
-          ><a href="/running/tags/running.html">running</a></span
-        >
-        
-        <span class="tag text-xs font-medium px-2 py-1 rounded"
-          ><a href="/running/tags/training.html">training</a></span
-        >
-        
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <svg class="brand-mark" aria-hidden="true"><use href="#mato" /></svg>
+          tonitienda
+        </a>
+        <nav class="site-nav" aria-label="Sections">
+          
+          <a href="/blog" data-section="blog">blog</a>
+          
+          <a href="/projects" data-section="projects">projects</a>
+          
+          <a href="/running" data-section="running" class="active" aria-current="page">running</a>
+          
+          <a href="/kyudo" data-section="kyudo">kyudo</a>
+          
+        </nav>
       </div>
-    </div>
-  </div>
-   
+    </header>
+
+    <main class="wrap">
+      
+      <h1 class="section-title">running</h1>
+
+<ol class="entries">
   
-  <div
-    class=" bg-white rounded-lg shadow overflow-hidden hover:scale-105 transition"
-  >
-    <img
-    src="https://res.cloudinary.com/ddkok43g3/image/upload/w_600,f_auto,q_auto/distance-vs-time-bound.jpg" alt="Starting: Distance vs Time bound sessions" class="w-full
-    h-48 object-cover">
-    
-    <small class="text-gray-500 text-xs pl-2 inline-block">
-      Photo by
-      <a
-        href="https://unsplash.com/@aronvisuals"
-        class="underline hover:text-[rgb(0,119,151)]"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        "Aron Visuals"
-      </a>
-    </small>
-    <div class="p-4">
-      <h2 class="text-xl font-semibold mb-2">
+  
+  
+  
+  
+  
+  
+  
+  <li class="entry entry-lead" data-hero="distance-vs-time-bound.jpg" data-image="">
+    <a class="entry-photo" href="/running/starting-distance-vs-time-bound-sessions.html" tabindex="-1" aria-hidden="true">
+      <img
+        
+        src="https://res.cloudinary.com/ddkok43g3/image/upload/w_1600,ar_5:2,c_fill,g_auto,q_auto,f_auto/distance-vs-time-bound.jpg"
+        
+        alt=""
+        
+      />
+    </a>
+    <div class="entry-body">
+      <p class="entry-date">
+        <time datetime="2026-02-10">2026-02-10</time>
+        
+      </p>
+      <h2 class="entry-title">
         <a href="/running/starting-distance-vs-time-bound-sessions.html">Starting: Distance vs Time bound sessions</a>
       </h2>
-      <p
-        class="text-gray-600 mb-2 text-sm"
-      >
-        A log for my future self—something to reread if I stop running again and need a calm, realistic way back.
+      <p class="entry-description">Why I switched from fixed-distance to fixed-time sessions while rebuilding the running habit.</p>
+      <p class="tags">
+        
+        <a href="/running/tags/running.html">running</a>
+        
+        <a href="/running/tags/training.html">training</a>
+        
+        <a href="/running/tags/starting.html">starting</a>
+        
       </p>
-      <div class="text-sm text-gray-400 mb-1">2026-02-10 </div>
-      <div class="flex flex-wrap gap-1">
-        
-        <span class="tag text-xs font-medium px-2 py-1 rounded"
-          ><a href="/running/tags/running.html">running</a></span
-        >
-        
-        <span class="tag text-xs font-medium px-2 py-1 rounded"
-          ><a href="/running/tags/training.html">training</a></span
-        >
-        
-        <span class="tag text-xs font-medium px-2 py-1 rounded"
-          ><a href="/running/tags/starting.html">starting</a></span
-        >
-        
-      </div>
     </div>
-  </div>
+  </li>
   
-</div>
-</div>
+  
+  
+  
+  
+  
+  
+  
+  <li class="entry" data-hero="running-phase-0.jpg" data-image="">
+    <a class="entry-photo" href="/running/phase0.html" tabindex="-1" aria-hidden="true">
+      <img
+        
+        src="https://res.cloudinary.com/ddkok43g3/image/upload/w_480,ar_4:3,c_fill,g_auto,q_auto,f_auto/running-phase-0.jpg"
+        
+        alt=""
+        loading="lazy"
+      />
+    </a>
+    <div class="entry-body">
+      <p class="entry-date">
+        <time datetime="2026-01-29">2026-01-29</time>
+        
+      </p>
+      <h2 class="entry-title">
+        <a href="/running/phase0.html">Back to Running - Phase 0</a>
+      </h2>
+      <p class="entry-description">A log for my future self—something to reread if I stop running again and need a calm, realistic way back.</p>
+      <p class="tags">
+        
+        <a href="/running/tags/running.html">running</a>
+        
+        <a href="/running/tags/training.html">training</a>
+        
+      </p>
+    </div>
+  </li>
+  
+</ol>
 
-      <footer>
-        <div>
-          <p>&copy; 2025 tonitienda. All rights reserved.</p>
-        </div>
-      </footer>
     </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; 2026 tonitienda. All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>
