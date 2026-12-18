@@ -50,13 +50,13 @@
         </a>
         <nav class="site-nav" aria-label="Sections">
           
-          <a href="/kyudo" data-section="kyudo">kyudo</a>
-          
           <a href="/blog" data-section="blog">blog</a>
           
           <a href="/projects" data-section="projects">projects</a>
           
           <a href="/running" data-section="running">running</a>
+          
+          <a href="/kyudo" data-section="kyudo">kyudo</a>
           
         </nav>
       </div>
@@ -76,7 +76,7 @@
   ;(async () => {
     const root = document.getElementById("home-sections")
     const cloudinary =
-      "https://res.cloudinary.com/ddkok43g3/image/upload/w_960,ar_16:9,c_fill,g_auto,q_auto,f_auto/"
+      "https://res.cloudinary.com/ddkok43g3/image/upload/w_480,ar_16:9,c_fill,g_auto,q_auto,f_auto/"
     const links = [...document.querySelectorAll(".site-nav a")].sort(
       (a, b) => getComputedStyle(a).order - getComputedStyle(b).order
     )
@@ -84,10 +84,12 @@
     const sections = await Promise.all(
       links.map(async (link) => {
         try {
-          const res = await fetch(link.getAttribute("href") + "/index.html")
+          const index = new URL(link.href)
+          index.pathname = index.pathname.replace(/\/$/, "") + "/index.html"
+          const res = await fetch(index)
           if (!res.ok) return null
           const doc = new DOMParser().parseFromString(await res.text(), "text/html")
-          const entries = [...doc.querySelectorAll(".entry")].slice(0, 3).map((entry) => ({
+          const entries = [...doc.querySelectorAll(".entry")].slice(0, 8).map((entry) => ({
             date: entry.querySelector("time")?.textContent.trim() ?? "",
             title: entry.querySelector(".entry-title a")?.textContent.trim() ?? "",
             href: entry.querySelector(".entry-title a")?.getAttribute("href") ?? "",
@@ -96,55 +98,124 @@
               (entry.dataset.hero
                 ? cloudinary + encodeURIComponent(entry.dataset.hero)
                 : ""),
-          }))
-          return { name: link.textContent.trim(), href: link.getAttribute("href"), entries }
+          })).filter((entry) => entry.title && entry.href)
+          return { name: link.textContent.trim(), href: link.href, index, entries }
         } catch {
           return null
         }
       })
     )
 
-    for (const section of sections) {
+    function card(entry, section) {
+      const item = document.createElement("li")
+      const link = document.createElement("a")
+      link.className = "home-card"
+      link.href = new URL(entry.href, section.index)
+      if (link.origin !== location.origin) link.rel = "noopener noreferrer"
+
+      const photo = document.createElement("div")
+      photo.className = "home-photo"
+      photo.setAttribute("aria-hidden", "true")
+
+      function showFallback() {
+        photo.classList.add("home-photo-text")
+        photo.textContent = entry.title
+      }
+
+      if (entry.image) {
+        const img = document.createElement("img")
+        img.alt = ""
+        img.loading = "lazy"
+        img.decoding = "async"
+        img.addEventListener("error", showFallback, { once: true })
+        photo.append(img)
+        img.src = new URL(entry.image, section.index)
+      } else {
+        showFallback()
+      }
+
+      const date = document.createElement("time")
+      date.dateTime = entry.date
+      date.textContent = entry.date
+      const title = document.createElement("h3")
+      title.className = "home-title"
+      title.textContent = entry.title
+
+      link.append(photo, date, title)
+      item.append(link)
+      return item
+    }
+
+    function scrollControls(list, name) {
+      const controls = document.createElement("div")
+      controls.className = "home-scroll-controls"
+      const previous = document.createElement("button")
+      const next = document.createElement("button")
+
+      function update() {
+        const remaining = list.scrollWidth - list.clientWidth
+        controls.hidden = remaining <= 1
+        previous.setAttribute("aria-disabled", String(list.scrollLeft <= 1))
+        next.setAttribute("aria-disabled", String(list.scrollLeft >= remaining - 1))
+      }
+
+      for (const [button, direction, label, symbol] of [
+        [previous, -1, "Previous", "←"],
+        [next, 1, "Next", "→"],
+      ]) {
+        button.type = "button"
+        button.setAttribute("aria-label", label + " " + name + " items")
+        button.setAttribute("aria-controls", list.id)
+        button.textContent = symbol
+        button.addEventListener("click", () => {
+          if (button.getAttribute("aria-disabled") === "true") return
+          const [first, second] = list.children
+          if (!second) return
+          const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left
+          list.scrollBy({
+            left: direction * step,
+            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          })
+        })
+        controls.append(button)
+      }
+
+      list.addEventListener("scroll", update, { passive: true })
+      new ResizeObserver(update).observe(list)
+      update()
+      return controls
+    }
+
+    for (const [i, section] of sections.entries()) {
       if (!section || !section.entries.length) continue
 
       const el = document.createElement("section")
       el.className = "home-section"
 
+      const header = document.createElement("div")
+      header.className = "home-section-header"
       const heading = document.createElement("h2")
       const headingLink = document.createElement("a")
       headingLink.href = section.href
       headingLink.textContent = section.name
+      const arrow = document.createElement("span")
+      arrow.className = "home-section-arrow"
+      arrow.textContent = "→"
+      arrow.setAttribute("aria-hidden", "true")
+      headingLink.append(arrow)
       heading.append(headingLink)
+      heading.id = "home-heading-" + i
+      el.setAttribute("aria-labelledby", heading.id)
 
       const list = document.createElement("ul")
-      for (const [i, entry] of section.entries.entries()) {
-        const item = document.createElement("li")
-        
-        if (i === 0 && entry.image) {
-          const photo = document.createElement("a")
-          photo.className = "home-photo"
-          photo.href = entry.href
-          photo.tabIndex = -1
-          photo.setAttribute("aria-hidden", "true")
-          const img = document.createElement("img")
-          img.src = entry.image
-          img.alt = ""
-          photo.append(img)
-          item.append(photo)
-        }
-        const date = document.createElement("time")
-        date.dateTime = entry.date
-        date.textContent = entry.date
-        const title = document.createElement("a")
-        title.className = "home-title"
-        title.href = entry.href
-        title.textContent = entry.title
-        item.append(date, title)
-        list.append(item)
-      }
+      list.className = "home-cards"
+      list.id = "home-cards-" + i
+      for (const entry of section.entries) list.append(card(entry, section))
 
-      el.append(heading, list)
+      header.append(heading)
+      el.append(header, list)
       root.append(el)
+      header.append(scrollControls(list, section.name))
     }
   })()
 </script>
